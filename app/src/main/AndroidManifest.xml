@@ -31,7 +31,7 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".RegisterActivity"
-            android:exported="false"
+            android:exported="true"
             android:label="@string/title_activity_register"
             android:theme="@style/Theme.FirstAndroidApp"
             android:windowSoftInputMode="adjustResize" />
