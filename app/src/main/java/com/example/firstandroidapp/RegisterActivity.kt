@@ -74,12 +74,11 @@ fun Register() {
     var passwordVisible2 by remember { mutableStateOf(false) }
     var isChecked1 by remember { mutableStateOf(false) }
     var isChecked2 by remember { mutableStateOf(false) }
-
+    var correctPasword by remember { mutableStateOf("") }
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
-    ) {
-            innerPadding ->
+    ) { innerPadding ->
         Column(
             verticalArrangement = Arrangement.Top,
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -190,7 +189,13 @@ fun Register() {
                     }
                 }
             )
-            Spacer(modifier = Modifier.height(20.dp))
+            Text(text = correctPasword, color = Color.Red)
+            if (password != password2 && password != "" && password2 != "") {
+                correctPasword = "Las contraseñas no coinciden"
+            } else if (password == password2) {
+                correctPasword = ""
+            }
+            Spacer(modifier = Modifier.height(10.dp))
             Column(
                 modifier = Modifier.padding(10.dp)
             ) {
@@ -203,8 +208,6 @@ fun Register() {
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text("Acepto los terminos y condiciones")
-
-
                 }
                 Row(
                     verticalAlignment = Alignment.CenterVertically
@@ -218,7 +221,7 @@ fun Register() {
                 }
             }
 
-            Spacer(modifier = Modifier.height(30.dp))
+            Spacer(modifier = Modifier.height(20.dp))
             Button(
                 onClick = {},
                 shape = RectangleShape,
@@ -234,6 +237,9 @@ fun Register() {
                     style = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 20.sp)
                 )
             }
+            Spacer(modifier = Modifier.height(20.dp))
+            Text("@PPPProduction", style = TextStyle(fontSize = 10.sp))
+
         }
     }
 }
