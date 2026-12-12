@@ -79,7 +79,6 @@ fun Register() {
         modifier = Modifier
             .fillMaxSize()
     ) {
-
             innerPadding ->
         Column(
             verticalArrangement = Arrangement.Top,
@@ -89,11 +88,12 @@ fun Register() {
                 .fillMaxSize()
                 .background(Color(0xFF404040))
         ) {
+            Spacer(modifier = Modifier.height(20.dp))
             Image(
                 painter = painterResource(id = R.drawable.logo),
                 contentDescription = "Logo de PPP Production Plaza",
                 modifier = Modifier
-                    .height(200.dp),
+                    .height(150.dp),
                 contentScale = ContentScale.Crop
             )
             Text(
@@ -191,27 +191,34 @@ fun Register() {
                 }
             )
             Spacer(modifier = Modifier.height(20.dp))
-            Row(
-                verticalAlignment = Alignment.CenterVertically
+            Column(
+                modifier = Modifier.padding(10.dp)
             ) {
-                Checkbox(
-                    checked = isChecked1,
-                    onCheckedChange = { isChecked1 = it }
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text("Acepto los terminos y condiciones")
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Checkbox(
+                        checked = isChecked1,
+                        onCheckedChange = { isChecked1 = it }
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Acepto los terminos y condiciones")
+
+
+                }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Checkbox(
+                        checked = isChecked2,
+                        onCheckedChange = { isChecked2 = it }
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Deseo recibir notificaciones sobre novedades y publicidad")
+                }
             }
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Checkbox(
-                    checked = isChecked2,
-                    onCheckedChange = { isChecked2 = it }
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text("Deseo recibir notificaciones sobre novedades y publicidad")
-            }
-            Spacer(modifier = Modifier.width(10.dp))
+
+            Spacer(modifier = Modifier.height(30.dp))
             Button(
                 onClick = {},
                 shape = RectangleShape,
